@@ -1,0 +1,34 @@
+<section class="recipes-panel">
+  <h2>{{localize "ALCHEMY.Recipes"}}</h2>
+  <div class="recipe-type-tabs">
+    {{#each recipeTypeTabs}}
+    <button type="button" class="recipe-type-tab {{#if active}}active{{/if}}" data-type-key="{{key}}">{{label}}</button>
+    {{/each}}
+  </div>
+  <div class="recipe-list">
+    {{#each recipes}}
+    <div class="recipe-entry {{#if known}}known{{else}}unknown{{/if}}" data-uuid="{{uuid}}">
+      <div class="recipe-row-1">
+        <img src="{{img}}" width="20" height="20" />
+        <span class="recipe-name">{{name}}</span>
+        {{#if known}}
+        <span class="recipe-type">{{recipeType}}</span>
+        {{else}}
+        <span class="unknown-badge">{{localize "ALCHEMY.Unknown"}}</span>
+        {{/if}}
+      </div>
+      {{#if known}}
+      <div class="recipe-row-2">
+        <span class="recipe-dc">{{localize "ALCHEMY.DC"}}: {{dc}}</span>
+        <span class="recipe-row-2-spacer"></span>
+        {{#each requiredProperties}}
+        <span class="property-tag small">{{this}}</span>
+        {{/each}}
+      </div>
+      {{/if}}
+    </div>
+    {{else}}
+    <p class="empty-message">No recipes available.</p>
+    {{/each}}
+  </div>
+</section>

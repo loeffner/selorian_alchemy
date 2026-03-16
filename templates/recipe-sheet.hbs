@@ -1,0 +1,78 @@
+<form class="alchemy recipe-sheet" autocomplete="off">
+  {{!-- Header --}}
+  <header class="sheet-header">
+    <img class="profile-img" src="{{img}}" data-edit="img" title="{{name}}" height="60" width="60" />
+    <div class="header-fields">
+      <h1>
+        <input name="name" type="text" value="{{name}}" placeholder="Recipe Name" {{#unless
+          editable}}disabled{{/unless}} />
+      </h1>
+    </div>
+  </header>
+
+  <section class="sheet-body">
+    {{!-- Recipe Type --}}
+    <div class="form-group">
+      <label>{{localize "ALCHEMY.RecipeTypeLabel"}}</label>
+      <select name="system.recipeType" {{#unless editable}}disabled{{/unless}}>
+        {{#each recipeTypes}}
+        <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+    </div>
+
+    {{!-- DC --}}
+    <div class="form-group">
+      <label>{{localize "ALCHEMY.DC"}}</label>
+      <input type="number" name="system.dc" value="{{dc}}" min="1" step="1" {{#unless editable}}disabled{{/unless}} />
+    </div>
+
+    {{!-- Required Properties --}}
+    <div class="form-group properties-group">
+      <label>{{localize "ALCHEMY.RequiredProperties"}}</label>
+      <div class="properties-grid">
+        {{#each properties}}
+        <label class="property-toggle {{#if checked}}active{{/if}}">
+          <button type="button" class="property-btn {{#if checked}}active{{/if}}" data-action="toggleProperty"
+            data-property="{{key}}" {{#unless @root.editable}}disabled{{/unless}}>
+            {{label}}
+          </button>
+        </label>
+        {{/each}}
+      </div>
+    </div>
+
+    {{!-- Output Item --}}
+    <div class="form-group output-group">
+      <label>{{localize "ALCHEMY.OutputItem"}}</label>
+      <div class="output-drop-target">
+        {{#if outputItem}}
+        <div class="output-preview">
+          <img src="{{outputItem.img}}" width="32" height="32" />
+          <span class="output-name">{{outputItem.name}}</span>
+          {{#if editable}}
+          <button type="button" class="clear-output" data-action="clearOutput" title="Clear">
+            <i class="fas fa-times"></i>
+          </button>
+          {{/if}}
+        </div>
+        {{else}}
+        <div class="output-placeholder">
+          <i class="fas fa-arrow-down"></i>
+          <span>{{localize "ALCHEMY.OutputItemHint"}}</span>
+        </div>
+        {{/if}}
+      </div>
+    </div>
+
+    {{!-- Description --}}
+    <div class="form-group description-group">
+      <label>{{localize "ALCHEMY.Description"}}</label>
+      {{#if editable}}
+      <textarea name="system.description" placeholder="Description...">{{description}}</textarea>
+      {{else}}
+      <div class="description-text">{{{enrichedDescription}}}</div>
+      {{/if}}
+    </div>
+  </section>
+</form>

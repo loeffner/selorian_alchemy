@@ -1,0 +1,88 @@
+{
+  "ALCHEMY": {
+    "CraftingStation": "Alchemy Crafting Station",
+    "OpenCraftingStation": "Open Crafting Station",
+    "Property": {
+      "Acid": "Acid",
+      "Air": "Air",
+      "Arcane": "Arcane",
+      "Cold": "Cold",
+      "Earth": "Earth",
+      "Fire": "Fire",
+      "Flora": "Flora",
+      "Lightning": "Lightning",
+      "Poison": "Poison",
+      "Psychic": "Psychic",
+      "Stealth": "Stealth",
+      "Strength": "Strength",
+      "Unholy": "Unholy",
+      "Vitality": "Vitality",
+      "Water": "Water"
+    },
+    "RecipeType": {
+      "Herbalism": "Herbalism",
+      "Alchemy": "Alchemy",
+      "Poison": "Poison"
+    },
+    "Sheet": {
+      "Ingredient": "Alchemy Ingredient Sheet",
+      "Recipe": "Alchemy Recipe Sheet"
+    },
+    "Recipes": "Recipes",
+    "FilterAll": "All",
+    "Search": "Search",
+    "SearchPlaceholder": "Search ingredients...",
+    "Cancel": "Cancel",
+    "Close": "Close",
+    "CraftingArea": "Crafting Area",
+    "Inventory": "Ingredient Inventory",
+    "Craft": "Craft",
+    "Clear": "Clear Slots",
+    "AddIngredient": "Add Ingredient",
+    "RemoveIngredient": "Remove",
+    "SelectRecipe": "Select a recipe to craft",
+    "MatchingRecipes": "Matching Recipes",
+    "NoMatches": "No matching recipes",
+    "SlotEmpty": "Empty Slot",
+    "OutputSlot": "Output",
+    "OutputEmpty": "Craft an item to see the result here",
+    "DragToActor": "Drag to actor inventory",
+    "Quantity": "Qty",
+    "DC": "DC",
+    "RequiredProperties": "Required Properties",
+    "Properties": "Properties",
+    "Description": "Description",
+    "RecipeTypeLabel": "Recipe Type",
+    "OutputItem": "Output Item",
+    "OutputItemHint": "Drag an item here to set the crafting result",
+    "Unknown": "Unknown Recipe",
+    "KnownRecipe": "Known",
+    "UnknownRecipe": "Unknown — discover to unlock",
+    "ChatSuccess": "<strong>{actorName}</strong> successfully crafted <strong>{itemName}</strong>! (Rolled {total} vs DC {dc})",
+    "ChatFailure": "<strong>{actorName}</strong> failed to craft <strong>{recipeName}</strong>. Ingredients consumed. (Rolled {total} vs DC {dc})",
+    "ChatCrafting": "{actorName} attempts to craft {recipeName}...",
+    "Error": {
+      "NoActor": "You must have an assigned character to craft.",
+      "NoRecipe": "Please select a recipe first.",
+      "NotKnown": "You do not know this recipe well enough to craft it.",
+      "InsufficientIngredients": "Insufficient ingredients in inventory.",
+      "InvalidIngredient": "That is not an alchemy ingredient.",
+      "NoGM": "A GM must be connected for crafting operations.",
+      "SlotsFull": "All ingredient slots are full.",
+      "NoIngredientMatch": "Not enough ingredients in inventory to craft this recipe.",
+      "InvalidQuantity": "Invalid quantity.",
+      "IngredientNotFound": "Ingredient not found."
+    },
+    "Confirm": {
+      "AddTitle": "Add Ingredient",
+      "AddPrompt": "Enter quantity to add:",
+      "RemoveTitle": "Remove Ingredient"
+    }
+  },
+  "TYPES": {
+    "Item": {
+      "alchemy.alchemyIngredient": "Alchemy Ingredient",
+      "alchemy.alchemyRecipe": "Alchemy Recipe"
+    }
+  }
+}

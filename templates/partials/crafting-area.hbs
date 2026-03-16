@@ -1,0 +1,75 @@
+<section class="crafting-panel">
+  <h2>{{localize "ALCHEMY.CraftingArea"}}</h2>
+
+  {{!-- Ingredient Slots --}}
+  <div class="ingredient-slots">
+    {{#each slots}}
+    <div class="ingredient-slot {{#if filled}}filled{{else}}empty{{/if}}" data-slot-index="{{index}}">
+      {{#if filled}}
+      <div class="slot-content">
+        <span class="slot-name">{{name}}</span>
+        <div class="slot-properties">
+          {{#each properties}}
+          <span class="property-tag small">{{this}}</span>
+          {{/each}}
+        </div>
+        <button type="button" class="slot-remove" data-action="removeSlot" data-slot-index="{{index}}" title="Remove">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      {{else}}
+      <div class="slot-placeholder">
+        <i class="fas fa-plus"></i>
+        <span>{{localize "ALCHEMY.SlotEmpty"}}</span>
+      </div>
+      {{/if}}
+    </div>
+    {{/each}}
+  </div>
+
+  {{!-- Matching Recipes --}}
+  <div class="matching-recipes">
+    <h3>{{localize "ALCHEMY.MatchingRecipes"}}</h3>
+    {{#if matchingRecipes.length}}
+    <ul class="match-list">
+      {{#each matchingRecipes}}
+      <li class="match-entry {{#if selected}}selected{{/if}}" data-action="selectRecipe" data-recipe-uuid="{{uuid}}">
+        <img src="{{img}}" width="20" height="20" />
+        <span class="match-name">{{name}}</span>
+        <span class="match-dc">DC {{dc}}</span>
+        <span class="match-type">{{recipeType}}</span>
+      </li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p class="empty-message">{{localize "ALCHEMY.NoMatches"}}</p>
+    {{/if}}
+  </div>
+
+  {{!-- Craft / Clear Buttons --}}
+  <div class="crafting-actions">
+    <button type="button" data-action="craft" {{#unless canCraft}}disabled{{/unless}}>
+      <i class="fas fa-hammer"></i> {{localize "ALCHEMY.Craft"}}
+    </button>
+    <button type="button" data-action="clearSlots">
+      <i class="fas fa-eraser"></i> {{localize "ALCHEMY.Clear"}}
+    </button>
+  </div>
+
+  {{!-- Output Slot --}}
+  <div class="output-slot">
+    <h3>{{localize "ALCHEMY.OutputSlot"}}</h3>
+    {{#if outputItem}}
+    <div class="output-item" draggable="true">
+      <img src="{{outputItem.img}}" width="36" height="36" />
+      <span class="output-name">{{outputItem.name}}</span>
+      <span class="drag-hint">{{localize "ALCHEMY.DragToActor"}}</span>
+    </div>
+    {{else}}
+    <div class="output-empty">
+      <i class="fas fa-flask"></i>
+      <span>{{localize "ALCHEMY.OutputEmpty"}}</span>
+    </div>
+    {{/if}}
+  </div>
+</section>

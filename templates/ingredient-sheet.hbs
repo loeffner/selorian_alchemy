@@ -1,0 +1,39 @@
+<form class="alchemy ingredient-sheet" autocomplete="off">
+  {{!-- Header --}}
+  <header class="sheet-header">
+    <img class="profile-img" src="{{img}}" data-edit="img" title="{{name}}" height="60" width="60" />
+    <div class="header-fields">
+      <h1>
+        <input name="name" type="text" value="{{name}}" placeholder="Ingredient Name" {{#unless
+          editable}}disabled{{/unless}} />
+      </h1>
+    </div>
+  </header>
+
+  <section class="sheet-body">
+    {{!-- Properties --}}
+    <div class="form-group properties-group">
+      <label>{{localize "ALCHEMY.Properties"}}</label>
+      <div class="properties-grid">
+        {{#each properties}}
+        <label class="property-toggle {{#if checked}}active{{/if}}">
+          <button type="button" class="property-btn {{#if checked}}active{{/if}}" data-action="toggleProperty"
+            data-property="{{key}}" {{#unless @root.editable}}disabled{{/unless}}>
+            {{label}}
+          </button>
+        </label>
+        {{/each}}
+      </div>
+    </div>
+
+    {{!-- Description --}}
+    <div class="form-group description-group">
+      <label>{{localize "ALCHEMY.Description"}}</label>
+      {{#if editable}}
+      <textarea name="system.description" placeholder="Description...">{{description}}</textarea>
+      {{else}}
+      <div class="description-text">{{{enrichedDescription}}}</div>
+      {{/if}}
+    </div>
+  </section>
+</form>

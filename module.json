@@ -1,0 +1,49 @@
+{
+  "id": "alchemy",
+  "title": "Alchemy Crafting System",
+  "description": "An alchemy crafting system with shared ingredient inventory, recipe matching, and crafting rolls for dnd5e.",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "4.0.0"
+        }
+      }
+    ]
+  },
+  "authors": [
+    {
+      "name": "Author"
+    }
+  ],
+  "esmodules": [
+    "scripts/module.mjs"
+  ],
+  "styles": [
+    "styles/alchemy.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Item": {
+      "alchemyIngredient": {},
+      "alchemyRecipe": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  }
+}
