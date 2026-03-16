@@ -48,6 +48,7 @@
     "OutputEmpty": "Craft an item to see the result here",
     "DragToActor": "Drag to actor inventory",
     "Quantity": "Qty",
+    "SortToggle": "Toggle sort: Name / Property",
     "DC": "DC",
     "RequiredProperties": "Required Properties",
     "Properties": "Properties",

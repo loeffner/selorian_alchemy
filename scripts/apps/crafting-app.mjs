@@ -31,6 +31,9 @@ export class AlchemyCraftingApp extends HandlebarsApplicationMixin(ApplicationV2
   /** Active inventory property filters (show items matching ANY). */
   #inventoryPropertyFilters = new Set();
 
+  /** Inventory sort mode: "name" or "property". */
+  #inventorySort = "name";
+
   static DEFAULT_OPTIONS = {
     id: "alchemy-crafting",
     classes: ["alchemy", "crafting-station"],
@@ -91,10 +94,20 @@ export class AlchemyCraftingApp extends HandlebarsApplicationMixin(ApplicationV2
           img: this.#outputItemData.img,
           hasOutput: true
         } : null;
+        if (this.#selectedRecipeUuid) {
+          const recipe = await fromUuid(this.#selectedRecipeUuid);
+          if (recipe?.system?.description) {
+            context.selectedRecipeDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+              recipe.system.description, { relativeTo: recipe, async: true }
+            );
+          }
+        }
         break;
       case "inventory":
         context.inventory = await this.#prepareInventoryContext();
         context.propertyFilters = this.#preparePropertyFilters(context.inventory);
+        context.inventorySort = this.#inventorySort;
+        context.sortIcon = this.#inventorySort === "name" ? "fa-arrow-down-a-z" : "fa-tags";
         break;
     }
 
@@ -127,7 +140,7 @@ export class AlchemyCraftingApp extends HandlebarsApplicationMixin(ApplicationV2
         entry.requiredProperties = [...item.system.requiredProperties].map(p =>
           game.i18n.localize(ALCHEMY_PROPERTIES[p] ?? p)
         );
-        entry.description = await TextEditor.enrichHTML(item.system.description, {
+        entry.description = await foundry.applications.ux.TextEditor.implementation.enrichHTML(item.system.description, {
           relativeTo: item, async: true
         });
         entry.toolName = this.#getToolName(item.system.recipeType);
@@ -234,6 +247,23 @@ export class AlchemyCraftingApp extends HandlebarsApplicationMixin(ApplicationV2
 
       entries.push(row);
     }
+
+    // Sort entries
+    if (this.#inventorySort === "property") {
+      entries.sort((a, b) => {
+        const maxLen = Math.max(a.rawProperties.length, b.rawProperties.length);
+        for (let i = 0; i < maxLen; i++) {
+          const pA = a.rawProperties[i] ?? "";
+          const pB = b.rawProperties[i] ?? "";
+          const cmp = pA.localeCompare(pB);
+          if (cmp !== 0) return cmp;
+        }
+        return a.name.localeCompare(b.name);
+      });
+    } else {
+      entries.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
     return entries;
   }
 
@@ -346,6 +376,15 @@ export class AlchemyCraftingApp extends HandlebarsApplicationMixin(ApplicationV2
         } else {
           this.#inventoryPropertyFilters.add(key);
         }
+        this.render({ parts: ["inventory"] });
+        return;
+      }
+
+      // Inventory sort toggle
+      const sortBtn = e.target.closest(".inventory-sort-btn");
+      if (sortBtn) {
+        e.preventDefault();
+        this.#inventorySort = this.#inventorySort === "name" ? "property" : "name";
         this.render({ parts: ["inventory"] });
         return;
       }

@@ -53,8 +53,15 @@ export class CraftingEngine {
       return null;
     }
 
+    // Roll the tool check locally so the player sees the roll dialog
+    const toolKey = RECIPE_TOOL_MAP[recipe.system.recipeType];
+    const rolls = await actor.rollToolCheck({ tool: toolKey });
+    const roll = rolls?.[0];
+    if (!roll) return null;
+    const rollTotal = roll.total;
+
     if (game.user.isGM) {
-      return CraftingEngine._performCraft(recipe, slottedIngredients, actor);
+      return CraftingEngine._performCraft(recipe, slottedIngredients, actor, rollTotal);
     } else {
       if (!InventoryManager._gmConnected()) {
         ui.notifications.error(game.i18n.localize("ALCHEMY.Error.NoGM"));
@@ -65,7 +72,8 @@ export class CraftingEngine {
         recipeUuid,
         slottedIngredients,
         actorUuid: actor.uuid,
-        requesterId: game.user.id
+        requesterId: game.user.id,
+        rollTotal
       });
       return null; // Result comes back via socket
     }
@@ -75,7 +83,7 @@ export class CraftingEngine {
    * GM-side handler for craft requests from players via socket.
    * @internal
    */
-  static async executeCraftAsGM(recipeUuid, slottedIngredients, actorUuid, requesterId) {
+  static async executeCraftAsGM(recipeUuid, slottedIngredients, actorUuid, requesterId, rollTotal) {
     const recipe = await fromUuid(recipeUuid);
     const actor = await fromUuid(actorUuid);
 
@@ -83,14 +91,14 @@ export class CraftingEngine {
       return { success: false, error: "Invalid recipe or actor." };
     }
 
-    return CraftingEngine._performCraft(recipe, slottedIngredients, actor);
+    return CraftingEngine._performCraft(recipe, slottedIngredients, actor, rollTotal);
   }
 
   /**
    * Core crafting logic. Always runs on the GM client (or locally if user is GM).
    * @internal
    */
-  static async _performCraft(recipe, slottedIngredients, actor) {
+  static async _performCraft(recipe, slottedIngredients, actor, rollTotal) {
     // 1. Consume ingredients
     const removeSuccess = await InventoryManager._processRemoveMultiple(slottedIngredients);
     if (!removeSuccess) {
@@ -100,17 +108,7 @@ export class CraftingEngine {
       };
     }
 
-    // 2. Determine tool key from recipe type
-    const toolKey = RECIPE_TOOL_MAP[recipe.system.recipeType];
-
-    // 3. Perform the tool check using dnd5e's native API
-    const rolls = await actor.rollToolCheck({ tool: toolKey });
-    const roll = rolls?.[0];
-    if (!roll) {
-      return { success: false, error: "Roll failed." };
-    }
-
-    const total = roll.total;
+    const total = rollTotal;
     const dc = recipe.system.dc;
 
     // 4. Evaluate outcome

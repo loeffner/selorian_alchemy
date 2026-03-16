@@ -1,6 +1,9 @@
 <section class="inventory-panel">
   <div class="inventory-header">
     <h2>{{localize "ALCHEMY.Inventory"}}</h2>
+    <span class="inventory-sort-btn" title="{{localize "ALCHEMY.SortToggle"}}">
+      <i class="fas {{sortIcon}}"></i>
+    </span>
     <button type="button" class="add-ingredient-btn" data-action="addToInventory" title="{{localize "
       ALCHEMY.AddIngredient"}}">
       <i class="fas fa-plus"></i>
@@ -27,19 +30,15 @@
         </div>
       </div>
       <div class="ingredient-quantity">
-        {{#if isGM}}
         <button type="button" class="qty-btn" data-action="adjustQuantity" data-ingredient-uuid="{{ingredientUuid}}"
           data-delta="-1">
           <i class="fas fa-minus"></i>
         </button>
-        {{/if}}
         <span class="qty-value" title="Available / Total">{{available}} / {{quantity}}</span>
-        {{#if isGM}}
         <button type="button" class="qty-btn" data-action="adjustQuantity" data-ingredient-uuid="{{ingredientUuid}}"
           data-delta="1">
           <i class="fas fa-plus"></i>
         </button>
-        {{/if}}
       </div>
     </div>
     {{/unless}}

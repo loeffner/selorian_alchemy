@@ -72,4 +72,12 @@
     </div>
     {{/if}}
   </div>
+
+  {{!-- Selected Recipe Description --}}
+  {{#if selectedRecipeDescription}}
+  <div class="selected-recipe-description">
+    <h3>{{localize "ALCHEMY.Description"}}</h3>
+    <div class="recipe-description-content">{{{selectedRecipeDescription}}}</div>
+  </div>
+  {{/if}}
 </section>

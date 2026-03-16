@@ -1,3 +1,5 @@
+### This project is purely vibe-coded. Please use at your own risk.
+
 # Alchemy Crafting System
 
 A Foundry VTT v13 module for **dnd5e 4.0+** that adds an alchemy crafting system with shared ingredient inventory, recipe matching, and tool check rolls.
@@ -7,9 +9,9 @@ A Foundry VTT v13 module for **dnd5e 4.0+** that adds an alchemy crafting system
 ## Features
 
 - **Three-column crafting station** — recipes (left), crafting area (center), shared ingredient inventory (right)
-- **Shared inventory** — world-scoped ingredient pool accessible to all players; GMs manage quantities
+- **Shared inventory** — world-scoped ingredient pool accessible to all players; Players cann add or remove their loot themselves, or GMs can manage it centrally
 - **Recipe matching** — drag ingredients into slots; the system automatically finds recipes whose required properties are covered
-- **Auto-fill** — click a known recipe to automatically select optimal ingredients from inventory
+- **Auto-fill** — click a known recipe to automatically select ingredients from inventory
 - **Crafting rolls** — uses dnd5e's native `rollToolCheck()` against the recipe DC (Herbalism Kit, Alchemist's Supplies, or Poisoner's Kit)
 - **Recipe knowledge** — players only see recipes they have OBSERVER permission on; unknown recipes appear as "???"
 - **Filtering** — recipe type tabs (All / Herbalism / Alchemy / Poison) and inventory property tag filters
@@ -17,10 +19,10 @@ A Foundry VTT v13 module for **dnd5e 4.0+** that adds an alchemy crafting system
 
 ## Item Types
 
-| Type | Description |
-|------|-------------|
-| **Alchemy Ingredient** | Has a set of properties (from 15 available) and a description |
-| **Alchemy Recipe** | Defines required properties, DC, recipe type, description, and output item UUID |
+| Type                   | Description                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| **Alchemy Ingredient** | Has a set of properties (from 15 available) and a description                   |
+| **Alchemy Recipe**     | Defines required properties, DC, recipe type, description, and output item UUID |
 
 ### Ingredient Properties
 
@@ -28,11 +30,11 @@ Acid, Air, Arcane, Cold, Earth, Fire, Flora, Lightning, Poison, Psychic, Stealth
 
 ### Recipe Types → Tool Checks
 
-| Recipe Type | Tool |
-|-------------|------|
-| Herbalism | Herbalism Kit (`herb`) |
-| Alchemy | Alchemist's Supplies (`alchemist`) |
-| Poison | Poisoner's Kit (`pois`) |
+| Recipe Type | Tool                               |
+| ----------- | ---------------------------------- |
+| Herbalism   | Herbalism Kit (`herb`)             |
+| Alchemy     | Alchemist's Supplies (`alchemist`) |
+| Poison      | Poisoner's Kit (`pois`)            |
 
 ## Setup
 

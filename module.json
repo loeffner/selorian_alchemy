@@ -23,6 +23,7 @@
       "name": "Author"
     }
   ],
+  "socket": true,
   "esmodules": [
     "scripts/module.mjs"
   ],

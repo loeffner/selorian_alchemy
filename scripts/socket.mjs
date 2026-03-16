@@ -50,18 +50,29 @@ async function _handleGMMessage(data) {
     }
 
     case "craftRequest": {
-      const result = await CraftingEngine.executeCraftAsGM(
-        data.recipeUuid,
-        data.slottedIngredients,
-        data.actorUuid,
-        data.requesterId
-      );
-      // Broadcast result to all clients so the requester can update UI
-      game.socket.emit(SOCKET_NAME, {
-        action: "craftResult",
-        targetUserId: data.requesterId,
-        ...result
-      });
+      try {
+        const result = await CraftingEngine.executeCraftAsGM(
+          data.recipeUuid,
+          data.slottedIngredients,
+          data.actorUuid,
+          data.requesterId,
+          data.rollTotal
+        );
+        // Broadcast result to all clients so the requester can update UI
+        game.socket.emit(SOCKET_NAME, {
+          action: "craftResult",
+          targetUserId: data.requesterId,
+          ...result
+        });
+      } catch (err) {
+        console.error("Alchemy | craftRequest failed on GM side:", err);
+        game.socket.emit(SOCKET_NAME, {
+          action: "craftResult",
+          targetUserId: data.requesterId,
+          success: false,
+          error: err.message
+        });
+      }
       break;
     }
   }
